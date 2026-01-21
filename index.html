@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+  <title>GST Convert - GSTR-8 Converter</title>
+  <link rel="stylesheet" href="src/renderer/styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1>GSTR-8 Converter</h1>
+      </div>
+      <p>GST Return for E-Commerce Operators</p>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- File Upload Section -->
+      <section class="upload-section">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-zone-content">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <h3>Drop files here or click to browse</h3>
+            <p>Supports .xlsx, .xls, .xlsm, .json, and .zip files</p>
+            <div class="button-group">
+              <button id="btnOpenExcel" class="btn btn-primary">Open Excel File</button>
+              <button id="btnOpenJSON" class="btn btn-secondary">Open JSON File(s)</button>
+            </div>
+          </div>
+        </div>
+        <div class="file-info" id="fileInfo"></div>
+      </section>
+
+      <!-- Data Preview -->
+      <section class="preview-section" id="previewSection">
+        <h3>
+          <span>Data Preview</span>
+          <div class="preview-controls">
+            <button id="btnCollapseAll" class="btn btn-secondary btn-sm">Collapse All</button>
+            <button id="btnExpandAll" class="btn btn-secondary btn-sm">Expand All</button>
+          </div>
+        </h3>
+        <div id="tabContainer" class="tab-container hidden"></div>
+        <div id="groupSelector" class="group-selector hidden">
+          <div class="group-selector-search">
+            <input type="text" id="groupSearch" placeholder="Search operator or period..." />
+            <button id="btnClearSearch" class="btn-clear hidden">×</button>
+          </div>
+          <div class="group-selector-info">
+            <span id="groupCount">Showing 0 of 0 groups</span>
+          </div>
+          <div id="groupList" class="group-list"></div>
+        </div>
+        <div id="dataPreview" class="data-tree"></div>
+      </section>
+
+      <!-- Actions Sidebar -->
+      <section class="actions-section" id="actionsSection">
+        <div class="action-group">
+          <h4>Convert File</h4>
+          <button id="btnConvertToJSON" class="btn btn-success" disabled>Save as JSON</button>
+          <button id="btnConvertToExcel" class="btn btn-success" disabled>Save as Excel</button>
+        </div>
+        <div class="action-group">
+          <h4>Tools</h4>
+          <button id="btnDownloadTemplate" class="btn btn-secondary">Download Template</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="status-bar" id="statusBar">
+      <span id="statusText">Ready</span>
+    </footer>
+  </div>
+
+  <!-- Error Modal -->
+  <div class="error-modal hidden" id="errorModal">
+    <div class="error-modal-content">
+      <div class="error-modal-header">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <h3 id="errorModalTitle">Error</h3>
+      </div>
+      <div class="error-modal-body">
+        <p id="errorModalMessage"></p>
+        <div id="errorModalDetails" class="error-details hidden"></div>
+      </div>
+      <div class="error-modal-actions">
+        <button id="btnDownloadTemplateModal" class="btn btn-primary hidden">Download Template</button>
+        <button id="btnCloseModal" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="src/renderer/app-simple.js"></script>
+</body>
+</html>

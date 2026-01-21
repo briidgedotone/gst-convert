@@ -1,0 +1,42 @@
+{"gstin":"13AAACO4007A1CP","fp":"012026","tcs":[
+   {
+      "stin": "13AABCI2726B1ZB",
+      "pos": "13",
+      "amt": 3560,
+      "supR": 0,
+      "retsupR": 0,
+      "supU": 3560,
+      "retsupU": 0,
+      "iamt": 0,
+      "camt": 8.9,
+      "samt": 8.9,
+      "flag": "A"
+   },
+   {
+      "stin": "13AAACB2100P1Z6",
+      "pos": "13",
+      "amt": 589004,
+      "supR": 0,
+      "retsupR": 0,
+      "supU": 589004,
+      "retsupU": 0,
+      "iamt": 0,
+      "camt": 1472.51,
+      "samt": 1472.51,
+      "flag": "A"
+   },
+   {
+      "stin": "13AABCA0522B1ZT",
+      "pos": "13",
+      "amt": 2564,
+      "supR": 0,
+      "retsupR": 0,
+      "supU": 2564,
+      "retsupU": 0,
+      "iamt": 0,
+      "camt": 6.41,
+      "samt": 6.41,
+      "flag": "A"
+   }
+]
+}
